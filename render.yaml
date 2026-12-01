@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: agency-machine-studio
+    env: node
+    plan: free
+    buildCommand: "npm test"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production

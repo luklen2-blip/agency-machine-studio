@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency Machine Studio 2.0 · Hub Interativo dos 15 Agentes de IA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F1728'/%3E%3Cpath d='M6 16l4-7 3.5 5L18 8' stroke='%23B7FF3C' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Veja na prática como 15 agentes especialistas trabalham no seu computador com memória persistente da sua marca. Simulador interativo + calculadora de economia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- 1. TOP HEADER / COMMAND BAR -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M7 15L10.5 9L13.5 13.5L17 8.5" stroke="#B7FF3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17" cy="8.5" r="1.6" fill="#B7FF3C"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Agency Machine</h1>
+            <span class="badge-lime">STUDIO 2.0</span>
+          </div>
+          <p class="brand-sub">
+            15 Agentes no Seu Computador ·
+            <a href="/api/health" target="_blank" rel="noopener" class="health-pill">
+              <span class="dot-live"></span> Motor 24/7 Ativo · /api/health
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="segmented" role="group" aria-label="Modo de operação">
+          <button type="button" class="seg-btn active" data-mode="cofre">Cofre Local</button>
+          <button type="button" class="seg-btn" data-mode="orquestrador">Orquestrador 2.0</button>
+        </div>
+
+        <button type="button" id="btnOpenOffer" class="btn-lime">
+          ⚡ Oferta Oficial &amp; Requisitos
+        </button>
+
+        <div class="icon-controls">
+          <button type="button" id="btnPlayPause" class="ctrl-btn" title="Pausar/Retomar reprodução">⏸ Pausar</button>
+          <button type="button" id="btnSpeed" class="ctrl-btn" title="Velocidade de reprodução">1×</button>
+          <button type="button" id="btnSound" class="ctrl-btn" title="Efeitos sonoros">🔊 Som</button>
+          <button type="button" id="btnRestart" class="ctrl-btn" title="Reiniciar simulação">↺ Reiniciar</button>
+          <button type="button" id="btnOpenPrompt" class="ctrl-btn" title="Ver instruções do agente">Prompt IA</button>
+          <button type="button" id="btnTheme" class="ctrl-btn" title="Alternar tema claro/escuro">☀ Tema</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HORIZONTAL AGENT / WORKFLOW SELECTOR BAR -->
+    <nav class="agent-strip" id="agentStrip" aria-label="Especialistas do Agency Machine">
+      <!-- Populated by app.js -->
+    </nav>
+
+    <!-- 3. MAIN 3-COLUMN INTERACTIVE STUDIO -->
+    <main class="studio-grid">
+      <!-- LEFT: MOBILE / COMMAND CHAT MOCKUP -->
+      <section class="phone-wrap" aria-label="Simulador de Comando no Cofre">
+        <div class="phone-frame">
+          <div class="dynamic-island" aria-hidden="true"></div>
+          <div class="phone-header">
+            <div class="phone-avatar" id="phoneAvatar">AM</div>
+            <div class="phone-meta">
+              <strong id="phoneTitle">Cofre · Agency Machine</strong>
+              <span id="phoneSubtitle">Arquiteto · Memória Persistente</span>
+            </div>
+            <div class="phone-mode-tag" id="phoneModeTag">CLAUDE CODE</div>
+          </div>
+
+          <div class="phone-chat" id="phoneChat" aria-live="polite">
+            <!-- Messages rendered dynamically -->
+          </div>
+
+          <form class="phone-input-bar" id="chatForm">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Pergunte sobre preço, Claude, Windows..."
+              autocomplete="off"
+              maxlength="300"
+            >
+            <button type="submit" aria-label="Enviar mensagem">➤</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- CENTER: REASONING & PIPELINE NODES -->
+      <section class="card pipeline-card" aria-label="Esteira de Execução e Portões">
+        <div class="card-head">
+          <div>
+            <h2>⚡ Esteira de Raciocínio &amp; Portões</h2>
+            <p class="card-sub">Pipeline ativo de execução local com memória da marca</p>
+          </div>
+          <span class="status-badge" id="pipelineStatus">Executando</span>
+        </div>
+
+        <div class="cap-tags" id="capTags">
+          <!-- Capability tags -->
+        </div>
+
+        <div class="pipeline-list" id="pipelineList">
+          <!-- Pipeline step nodes -->
+        </div>
+      </section>
+
+      <!-- RIGHT: TELEMETRY & CONTEXT STACK -->
+      <aside class="telemetry-stack" aria-label="Telemetria e Contexto do Cofre">
+        <div class="card">
+          <div class="card-head compact">
+            <h3>Contexto Extraído do Cofre</h3>
+            <span class="mini-pill">Persistente</span>
+          </div>
+          <dl class="kv-list" id="contextList">
+            <!-- Key-value pairs -->
+          </dl>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <h3>Desempenho da Execução</h3>
+            <span class="mini-pill ok">R$ 0 extra</span>
+          </div>
+          <div class="kpi-grid" id="perfGrid">
+            <!-- 2x2 KPIs -->
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <div class="card-head compact">
+            <h3>Log de Execução <span id="logModeTag">[cofre]</span></h3>
+            <span class="mini-pill">Tempo Real</span>
+          </div>
+          <div class="log-box" id="logBox">
+            <!-- Terminal logs -->
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 4. LOWER SECTION: ECONOMY & PRODUCTION SIMULATOR -->
+    <section class="simulator-section card" aria-label="Simulador de Economia e Produção">
+      <div class="sim-header">
+        <div>
+          <span class="section-kicker">SIMULADOR DE OPERAÇÃO &amp; ECONOMIA</span>
+          <h2>Quanto Você Economiza e Produz com o Agency Machine</h2>
+          <p class="card-sub">Compare o custo do "Frankenstein de Assinaturas" + freelancers contra a operação unificada no seu computador (12x R$ 39,70 + Claude Pro à parte).</p>
+        </div>
+        <a id="simCheckoutBtn" class="btn-cta-primary" href="https://go.hotmart.com/M108746757J" target="_blank" rel="noopener">
+          Acessar Oferta Oficial →
+        </a>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left Controls -->
+        <div class="sim-controls">
+          <div class="control-block">
+            <div class="control-label-row">
+              <label for="projectsSlider">Projetos ou Clientes Ativos por Mês</label>
+              <strong id="projectsVal" class="accent-num">3</strong>
+            </div>
+            <input type="range" id="projectsSlider" min="1" max="15" value="3">
+          </div>
+
+          <div class="control-block">
+            <span class="control-title">Ritmo de Entrega Mensal</span>
+            <div class="tier-grid" id="tierGrid">
+              <!-- Tier cards populated by JS -->
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-title">Ferramentas &amp; Serviços Substituídos</span>
+              <button type="button" id="btnSelectAllAddons" class="link-btn">Marcar Todos</button>
+            </div>
+            <div class="addons-grid" id="addonsGrid">
+              <!-- Checkboxes populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Analytics & Chart -->
+        <div class="sim-analytics">
+          <div class="sim-kpis">
+            <div class="sim-kpi-card">
+              <span>Custo Tradicional / Mês</span>
+              <strong id="kpiTraditional">R$ 0</strong>
+              <small>Ferramentas + terceiros</small>
+            </div>
+            <div class="sim-kpi-card">
+              <span>Economia Mensal Estimada</span>
+              <strong id="kpiSavings" class="text-ok">R$ 0</strong>
+              <small>Já descontando Claude Pro</small>
+            </div>
+            <div class="sim-kpi-card">
+              <span>Economia em 12 Meses</span>
+              <strong id="kpiYear" class="text-accent">R$ 0</strong>
+              <small id="kpiPieces">0 peças/ano no padrão</small>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <strong>Projeção Acumulada em 12 Meses (M1–M12)</strong>
+              <div class="chart-legend">
+                <span><i class="leg-dot trad"></i> Modelo Tradicional</span>
+                <span><i class="leg-dot am"></i> Com Agency Machine</span>
+              </div>
+            </div>
+            <div class="bar-chart" id="barChart" aria-label="Gráfico comparativo de 12 meses">
+              <!-- 12 month bars -->
+            </div>
+          </div>
+
+          <div class="export-bar">
+            <button type="button" id="btnCopySummary" class="ctrl-btn">📋 Copiar Resumo (WhatsApp)</button>
+            <button type="button" id="btnDownloadTxt" class="ctrl-btn">💾 Exportar Resumo (.txt)</button>
+            <button type="button" id="btnPrint" class="ctrl-btn">🖨️ Imprimir / Salvar PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-disclaimer">
+        <strong>Transparência de Afiliado &amp; Aviso Ético:</strong> Página operada por <strong>Luciano (Afiliado Independente)</strong>. O Agency Machine exige computador (Windows/Mac), conta gratuita no GitHub e assinatura paga do <strong>Claude Pro/Max</strong> contratada à parte junto à Anthropic. Softwares de produtividade e IA não substituem diagnósticos, consultas ou pareceres médicos, psicológicos, contábeis ou jurídicos. Recomendado para maiores de 16 anos; compras apenas para maiores de 18 anos ou assistidos por responsáveis.
+      </div>
+      <div class="footer-links">
+        <a href="/termos">Termos de Uso</a>
+        <a href="/privacidade">Política de Privacidade (LGPD)</a>
+        <a href="/api/health" target="_blank" rel="noopener">Health Check 24/7</a>
+        <span>Agency Machine Studio v2.0.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DRAWER 1: OFERTA OFICIAL & REQUISITOS -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="offerDrawer" aria-hidden="true" aria-label="Oferta Oficial e Requisitos">
+    <div class="drawer-head">
+      <h3>⚡ Oferta Oficial · Agency Machine</h3>
+      <button type="button" class="close-drawer" data-close="offerDrawer" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-box highlight">
+        <strong>O que você recebe no acesso oficial:</strong>
+        <ul>
+          <li><strong>15 agentes especialistas</strong> (<code>.claude/agents/</code>) com memória persistente (<code>Ficha-DNA</code> + <code>Ficha-COP</code>).</li>
+          <li><strong>31 aulas em 5 módulos</strong> + <strong>Edit Machine</strong> (~3.000 ativos e 13+ templates de páginas).</li>
+          <li><strong>Orquestrador 2.0</strong> + treinamentos complementares da vitrine e atualizações via GitHub.</li>
+        </ul>
+      </div>
+
+      <div class="drawer-box">
+        <strong>Investimento &amp; Requisitos Reais (Sem Pegadinha):</strong>
+        <p>Referência oficial: <strong>12x de R$ 39,70</strong> (R$ 476,40 total ou R$ 390,64 à vista).</p>
+        <p class="muted-note">Requer assinatura paga do <strong>Claude (Pro ou Max, a partir de US$ 20/mês)</strong> cobrada à parte pela Anthropic + conta gratuita no GitHub. B-rolls e edições padrão custam R$ 0 extras.</p>
+      </div>
+
+      <div class="drawer-box">
+        <strong>Links Oficiais (Afiliado Independente — Luciano):</strong>
+        <div class="drawer-actions">
+          <a id="drawerSalesLink" class="btn-cta-primary full" href="https://go.hotmart.com/M108746757J" target="_blank" rel="noopener">
+            Ver Página Oficial de Vendas →
+          </a>
+          <a id="drawerCheckoutLink" class="ctrl-btn full" href="https://go.hotmart.com/M108746757J?dp=1" target="_blank" rel="noopener">
+            Ir Direto para Página do Produto / Checkout
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- DRAWER 2: SYSTEM PROMPT & FERRAMENTAS DO AGENTE -->
+  <aside class="drawer" id="promptDrawer" aria-hidden="true" aria-label="Prompt do Sistema e Ferramentas">
+    <div class="drawer-head">
+      <h3 id="promptDrawerTitle">Prompt do Agente</h3>
+      <button type="button" class="close-drawer" data-close="promptDrawer" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="muted-note">Arquitetura real do especialista selecionado dentro do Cofre (<code>.claude/agents/</code>):</p>
+      <textarea id="promptTextarea" class="prompt-area" readonly rows="12"></textarea>
+      <div class="drawer-box">
+        <strong>Ferramentas e Portões Vinculados:</strong>
+        <div class="cap-tags" id="promptToolsList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
