@@ -369,10 +369,6 @@
   let activeStep = 0;
   let timerId = null;
 
-  let simProjects = 3;
-  let simTier = 'crescimento';
-  let selectedAddons = new Set(['copy', 'editor', 'tools']);
-
   // Elements
   const agentStrip = document.getElementById('agentStrip');
   const phoneAvatar = document.getElementById('phoneAvatar');
@@ -741,59 +737,9 @@
   backdrop.addEventListener('click', closeDrawers);
   document.querySelectorAll('.close-drawer').forEach((btn) => btn.addEventListener('click', closeDrawers));
 
-  document.getElementById('projectsSlider').addEventListener('input', (e) => {
-    simProjects = Number(e.target.value);
-    renderSimulator();
-  });
-
-  document.getElementById('tierGrid').addEventListener('click', (e) => {
-    const card = e.target.closest('.tier-card');
-    if (card) {
-      simTier = card.dataset.tier;
-      renderSimulator();
-    }
-  });
-
-  document.getElementById('addonsGrid').addEventListener('change', (e) => {
-    const cb = e.target.closest('input[data-addon]');
-    if (!cb) return;
-    if (cb.checked) selectedAddons.add(cb.dataset.addon);
-    else selectedAddons.delete(cb.dataset.addon);
-    renderSimulator();
-  });
-
-  document.getElementById('btnSelectAllAddons').addEventListener('click', () => {
-    if (selectedAddons.size === ADDONS.length) selectedAddons.clear();
-    else ADDONS.forEach((a) => selectedAddons.add(a.id));
-    renderSimulator();
-  });
-
-  document.getElementById('btnCopySummary').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(buildSummaryText());
-      showToast('Resumo copiado para o WhatsApp!');
-    } catch {
-      showToast('Não foi possível copiar.');
-    }
-  });
-
-  document.getElementById('btnDownloadTxt').addEventListener('click', () => {
-    const blob = new Blob([buildSummaryText()], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'resumo-agency-machine.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Arquivo .txt baixado!');
-  });
-
-  document.getElementById('btnPrint').addEventListener('click', () => window.print());
-
   // Init
   applyAffiliateLinks();
   renderAgentStrip();
   renderStudio();
-  renderSimulator();
   scheduleTick();
 })();
